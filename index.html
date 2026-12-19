@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Email Automation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #68738a;
+      --line: #dde3ec;
+      --panel: #ffffff;
+      --accent: #5b5bd6;
+      --accent-soft: #eef0ff;
+      --amber: #a15c00;
+      --amber-soft: #fff2d8;
+      --green: #16794a;
+      --green-soft: #e8f7ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #f4f6fa;
+    }
+    header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center;
+      color: white; background: var(--accent);
+      font-size: 18px;
+    }
+    .status { color: var(--green); font-size: 13px; font-weight: 700; }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 24px 48px;
+    }
+    .title-row { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.03em; }
+    .subtitle { margin: 0; color: var(--muted); }
+    button {
+      border: 0; border-radius: 9px; padding: 11px 15px;
+      font-weight: 700; cursor: pointer;
+    }
+    .primary { color: white; background: var(--accent); }
+    .secondary { color: var(--ink); background: white; border: 1px solid var(--line); }
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(27, 39, 67, 0.05);
+    }
+    .mail-list { overflow: hidden; }
+    .panel-heading {
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; border-bottom: 1px solid var(--line);
+      font-weight: 750;
+    }
+    .count {
+      min-width: 24px; height: 24px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px;
+    }
+    .mail {
+      width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+      border-radius: 0; background: white; padding: 16px 18px;
+    }
+    .mail.active { background: #fafaff; box-shadow: inset 3px 0 var(--accent); }
+    .mail-top { display: flex; justify-content: space-between; gap: 12px; }
+    .sender { font-weight: 750; }
+    .time { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .mail-subject { margin: 7px 0 5px; font-size: 14px; }
+    .mail-preview { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .detail { min-height: 520px; }
+    .detail-header { padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+    .detail-header h2 { margin: 0 0 8px; font-size: 21px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .detail-body { display: grid; grid-template-columns: 1fr 280px; }
+    .message { padding: 24px; border-right: 1px solid var(--line); }
+    .message p { line-height: 1.7; }
+    .analysis { padding: 24px; background: #fbfcfe; border-radius: 0 0 14px 0; }
+    .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+    .pill-row { display: flex; gap: 8px; margin: 8px 0 18px; }
+    .pill { padding: 6px 9px; border-radius: 7px; font-size: 12px; font-weight: 800; }
+    .recruitment { background: var(--accent-soft); color: var(--accent); }
+    .medium { background: var(--amber-soft); color: var(--amber); }
+    .summary { margin: 7px 0 18px; line-height: 1.55; font-size: 14px; }
+    .actions { display: grid; gap: 8px; margin-top: 14px; }
+    .action-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 11px; border: 1px solid var(--line); border-radius: 8px;
+      background: white; font-size: 13px;
+    }
+    .check { color: var(--green); font-weight: 900; }
+    .draft {
+      margin-top: 18px; padding: 14px; border: 1px solid var(--line);
+      border-radius: 9px; background: white; line-height: 1.55; font-size: 13px;
+    }
+    @media (max-width: 860px) {
+      .layout, .detail-body { grid-template-columns: 1fr; }
+      .message { border-right: 0; border-bottom: 1px solid var(--line); }
+      .analysis { border-radius: 0 0 14px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-mark">✦</span> EmailFlow AI</div>
+    <div class="status">● Demo running</div>
+  </header>
+  <main>
+    <div class="title-row">
+      <div>
+        <h1>Inbox triage</h1>
+        <p class="subtitle">AI-assisted email review and draft preparation</p>
+      </div>
+      <button class="primary" id="runWorkflow">Run workflow</button>
+    </div>
+    <div class="layout">
+      <section class="panel mail-list">
+        <div class="panel-heading"><span>Inbox</span><span class="count">1</span></div>
+        <button class="mail active" type="button">
+          <div class="mail-top">
+            <span class="sender">Sample Recruiter</span>
+            <span class="time">Aug 19</span>
+          </div>
+          <div class="mail-subject">Interview Schedule Confirmation</div>
+          <div class="mail-preview">Tomorrow you have an interview at 10:00 AM...</div>
+        </button>
+      </section>
+      <section class="panel detail">
+        <div class="detail-header">
+          <h2>Interview Schedule Confirmation</h2>
+          <div class="meta">From Sample Recruiter &lt;sample.recruiter@example.com&gt; · Today</div>
+        </div>
+        <div class="detail-body">
+          <div class="message">
+            <div class="label">Message</div>
+            <p>Hello, tomorrow you have an interview at 10:00 AM. Please confirm your availability.</p>
+            <div class="draft" id="draftBox">
+              <strong>Draft response</strong><br>
+              Hello, thank you for reaching out regarding tomorrow's interview scheduled for 10:00 AM. I confirm that 10:00 AM works well with my schedule.
+            </div>
+          </div>
+          <aside class="analysis">
+            <div class="label">AI classification</div>
+            <div class="pill-row">
+              <span class="pill recruitment">Recruitment</span>
+              <span class="pill medium">Medium priority</span>
+            </div>
+            <div class="label">Summary</div>
+            <p class="summary">The sender is asking for confirmation of interview availability.</p>
+            <div class="label">Recommended action</div>
+            <p class="summary">Create a reply draft and add the interview confirmation to the task tracker.</p>
+            <div class="actions">
+              <div class="action-row"><span>Reply draft</span><span class="check">✓ Ready</span></div>
+              <div class="action-row"><span>Task record</span><span class="check">✓ Ready</span></div>
+              <div class="action-row"><span>Auto-send</span><span style="color:var(--muted)">Off</span></div>
+            </div>
+            <button class="secondary" id="reviewButton" style="width:100%;margin-top:14px">Mark for review</button>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const runButton = document.getElementById("runWorkflow");
+    runButton.addEventListener("click", () => {
+      runButton.disabled = true;
+      runButton.textContent = "Running...";
+      setTimeout(() => {
+        runButton.disabled = false;
+        runButton.textContent = "Run workflow";
+        runButton.style.background = "var(--green)";
+        runButton.textContent = "Workflow complete";
+        setTimeout(() => {
+          runButton.style.background = "var(--accent)";
+          runButton.textContent = "Run workflow";
+        }, 1800);
+      }, 700);
+    });
+    document.getElementById("reviewButton").addEventListener("click", (event) => {
+      event.currentTarget.textContent = "Marked for review";
+      event.currentTarget.style.color = "var(--green)";
+    });
+  </script>
+</body>
+</html>
