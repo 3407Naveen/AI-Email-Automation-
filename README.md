@@ -10,7 +10,8 @@ The workflow reads Gmail messages, normalizes the email content, asks an AI agen
 
 ## Demo
 
-Narrated walkthrough (AI voice): [English](demo/walkthrough-en.mp4) | 
+Narrated walkthrough (AI voice): [English](demo/walkthrough-en.mp4)
+
 ![AI email automation demo](demo/email-automation-demo.gif)
 
 The demo shows the n8n workflow executing from Gmail message intake through AI classification and action routing.
@@ -201,7 +202,8 @@ ai-email-automation/
 |-- LICENSE
 |-- workflow.json
 |-- demo/
-|   `-- email-automation-demo.gif
+|   |-- email-automation-demo.gif
+|   `-- walkthrough-en.mp4
 |-- docs/
 |   |-- SECURITY.md
 |   `-- SETUP.md
@@ -257,7 +259,6 @@ Full setup notes are available in [SETUP.md](docs/SETUP.md).
 - Structured AI output parsing
 - Conditional routing with business logic
 - Draft reply generation
-- Airtable record creation
 - Task and follow-up workflow thinking
 - Public documentation and credential hygiene
 
@@ -285,8 +286,4 @@ Full setup notes are available in [SETUP.md](docs/SETUP.md).
 
 ## Author
 
-Built by Akshay Allam as an AI automation portfolio project.
-
-## License
-
-MIT License.
+Built by Naveen S as an AI automation portfolio project.
